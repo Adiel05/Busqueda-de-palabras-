@@ -1,0 +1,63 @@
+/* App.css */
+
+/* Fondo general */
+body {
+    background-color: #000; /* negro */
+    color: #FFD700; /* amarillo */
+    font-family: Arial, sans-serif;
+}
+
+/* Contenedor principal */
+.app-container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #222; /* gris oscuro */
+    border-radius: 10px;
+    box-shadow: 0 0 10px #FFD700;
+}
+
+/* Títulos */
+h1, h3 {
+    text-align: center;
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+textarea, input {
+    padding: 10px;
+    border: 2px solid #FFD700;
+    border-radius: 5px;
+    background-color: #111;
+    color: #FFD700;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FFD700;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e6c200;
+}
+
+/* Resultado */
+.result-container {
+    padding: 15px;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    background-color: #111;
+}
