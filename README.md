@@ -1,69 +1,21 @@
-# React + TypeScript + Vite
+# Búsqueda binaria de palabras
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Para esta tarea utilice 2 componentes y App:
+- En SearchForm es donde se hace la busqueda binaria.
+- Results muestra los resultados de la busqueda.
+- App contiene la estructura de todo el sistema (une los dos componentes mencionados).
 
-Currently, two official plugins are available:
+## Como funciona la búsqueda binaria:
+1. Se separa el párrafo en un array de palabras (words = text.split(/\s+/)).
+2. Se ordena el array alfabéticamente (words.sort()), ya que la búsqueda binaria requiere un array ordenado.
+3. Se inicializan tres variables:
+   - left: índice inicial del array
+   - right: índice final del array
+   - mid: índice del medio del array
+4. Se compara la palabra del medio (words[mid]) con la palabra buscada:
+   - Si coinciden = se guardan todas las posiciones de esa palabra en el array.
+   - Si la palabra del medio es menor = se busca en la mitad derecha (left = mid + 1).
+   - Si la palabra del medio es mayor = se busca en la mitad izquierda (right = mid - 1).
+5. El resultado se envía al componente principal mediante la función (alBuscar).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Nota: No pude hacer que al momento de buscar la palabra e indicar la posicion de la palabra indique el la posicion real y no la de la posicion que tiene la palbara en el array ordenado alfabeticamente.
